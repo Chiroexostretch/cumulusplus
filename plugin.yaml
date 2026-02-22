@@ -1,0 +1,6 @@
+plugin:
+    name: 'initbiz.cumulusplus::lang.plugin.name'
+    description: 'initbiz.cumulusplus::lang.plugin.description'
+    author: Initbiz
+    icon: oc-icon-soundcloud
+    homepage: 'http://cumulus.init.biz'

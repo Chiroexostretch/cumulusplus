@@ -1,0 +1,15 @@
+<div class="well">
+    <div id="dashboard-container" class="grid-stack">
+        {% for componentAlias,componentDefinition in __SELF__.visibleComponents %}
+        {% partial __SELF__ ~ '::grid-item' componentAlias=componentAlias componentDefinition=componentDefinition %}
+        {% endfor %}
+    </div>
+    <div id="hidden-components" class="grid-stack hidden grid-stack-hidden alert alert-dismissible alert-secondary">
+        {% for componentAlias,componentDefinition in __SELF__.hiddenComponents %}
+        {% partial __SELF__ ~ '::grid-item' componentAlias=componentAlias componentDefinition=componentDefinition %}
+        {% endfor %}
+    </div>
+    <div id="add-components-wrapper">
+        {% partial __SELF__ ~ '::dropdown' components=__SELF__.hiddenComponents %}
+    </div>
+</div>

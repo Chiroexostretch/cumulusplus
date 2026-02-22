@@ -1,0 +1,39 @@
+{% if components is not empty %}
+<div class="flex">
+    <div class="relative my-5"
+         x-data="{showDropdown: false}">
+        <button class="btn btn-primary"
+                @click="showDropdown=!showDropdown"
+                aria-haspopup="true"
+                aria-expanded="false">
+            {{ 'initbiz.cumulusplus::lang.components.cluster_dashboard.add_item_button' | trans }}
+        </button>
+        <div x-description="Dropdown menu, show/hide based on menu state."
+             x-transition:enter="transition ease-out duration-100"
+             x-transition:enter-start="transform opacity-0 scale-95"
+             x-transition:enter-end="transform opacity-100 scale-100"
+             x-transition:leave="transition ease-in duration-75"
+             x-transition:leave-start="transform opacity-100 scale-100"
+             x-transition:leave-end="transform opacity-0 scale-95"
+             role="menu"
+             aria-orientation="vertical"
+             aria-labelledby="user-menu"
+             x-cloak
+             x-show="showDropdown"
+             @click.outside="showDropdown=false"
+             id="add-components"
+             class="dropdown-menu"
+             aria-labelledby="addItemButton"
+             x-placement="bottom-start">
+            {% for component in components %}
+            <a href="javascript:;"
+               onclick='$(this).trigger("showGridItem")'
+               data-component="{{ component.id }}"
+               class="add-component-link dropdown-item">
+                {{ __SELF__.getComponentDefinition(component.id).title|trans }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}

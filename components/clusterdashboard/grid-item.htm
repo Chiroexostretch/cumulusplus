@@ -1,0 +1,14 @@
+<div id="{{ componentAlias }}" class="grid-stack-item"
+        {% if componentDefinition.position == 'manual' %}
+            gs-x = "{{ componentDefinition.x }}"   
+            gs-y = "{{ componentDefinition.y }}"
+        {% else %}
+            gs-auto-position = "true"
+        {% endif %}
+        gs-w = "{{ componentDefinition.width }}" 
+        gs-h = "{{ componentDefinition.height }}"
+        data-title = "{{ componentDefinition.title }}"
+        gs-id = "{{ componentAlias }}"
+    >    
+    {% partial __SELF__ ~ '::grid-item-content' componentAlias=componentAlias componentDefinition=componentDefinition %}
+</div>

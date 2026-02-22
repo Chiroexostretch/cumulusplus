@@ -1,0 +1,58 @@
+1.0.1:
+    - 'First version of CumulusPlus'
+1.0.2:
+    - 'Changed concept of registering settings components'
+1.0.3:
+    - "Updated updateCluster component. Now it can update cluster's logo"
+1.0.4:
+    - 'Small translation fix'
+1.0.5:
+    - 'Removing logo using updateCluster'
+1.0.6:
+    - '!!! Cumulus 2.0.0 compatibility. Read CumulusCore upgrade guide before applying'
+1.0.7:
+    - '!!! Cumulus 2.0.3 compatibility. Read CumulusCore upgrade guide before applying'
+1.0.8:
+    - 'Using InITDry'
+2.0.0:
+    - '!!! Passing properties moved from the registration file to the combined component inspector. See the docs.'
+2.0.1:
+    - 'Cumulus 3 compatibility'
+2.0.2:
+    - 'Add Masonry and move gridstack to node_modules'
+2.0.3:
+    - 'Add userpreference'
+    - create_user_preferences_table.php
+2.1.0:
+    - 'Add widget in dashboard, drag and drop and save in users preference'
+2.1.1:
+    - 'Small fixes, upgrade cluster update component'
+2.1.2:
+    - 'Dashboard bug fix'
+2.2.0:
+    - 'Add cluster encryptable files'
+    - 2_2_0_change_filename_column_type.php
+2.2.1:
+    - 'Fix composer dependencies'
+3.0.0:
+    - 'See upgrade guide for changes (or UPGRADE.md)'
+3.0.1:
+    - 'Update default tabs styling'
+3.0.2:
+    - 'Fix typo'
+3.0.3:
+    - 'Fix typo'
+4.0.0:
+    - 'Update PHP to ^8.0 and move soarecostin/file-vault to brainstud/file-vault'
+4.0.1:
+    - 'Fix extending class'
+4.0.2:
+    - 'Fix fileEncrypter exception'
+4.0.3:
+    - 'Fix file path'
+4.1.0:
+    - 'Add laravel 10 support'
+4.2.0:
+    - 'Add event (initbiz.cumulusplus.canEnterToFile) when file access is checked'
+4.2.1:
+    - 'Update tests to RainLab.User 3'

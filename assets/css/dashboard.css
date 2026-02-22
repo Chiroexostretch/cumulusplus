@@ -1,0 +1,11 @@
+.grid-stack-item .close {
+    visibility: hidden;
+}
+
+.grid-stack-item:hover .close {
+    visibility: visible;
+}
+
+.grid-stack-item .close:hover {
+    color: #212529;
+}

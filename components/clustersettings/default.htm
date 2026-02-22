@@ -1,0 +1,51 @@
+{% set defaultTab = "" %}
+{% for tab,componentDefinition in settingsComponents|slice(0,1) %}
+    {% set defaultTab = str_slug(tab|trans) %}
+{% endfor %}
+<div id="home"></div>
+<div x-data class="nav-tabs">
+    <ul class="flex space-x-4 items-center" role="tablist">
+        {% for tab,componentDefinition in settingsComponents %}
+            {% set tabSlug = str_slug(tab|trans) %}
+            {% for componentAlias,componentProperties in componentDefinition %}
+            <li class="tab-item" @click="$store.tabs.current = '{{ tabSlug }}'" :class="$store.tabs.current === '{{ tabSlug }}' ? 'tab-active' : ''">
+                <a class="tab-link show" href="#{{ tabSlug }}">
+                    {{ tab|trans }}
+                </a>
+            </li>
+            {% endfor %}
+        {% endfor %}
+    </ul>
+    <hr>
+
+    {% for tab,componentDefinition in settingsComponents %}
+        {% set tabSlug = str_slug(tab|trans) %}
+        {% for componentAlias,componentProperties in componentDefinition %}
+            <div class="tab-content mt-6" x-show="$store.tabs.current === '{{ tabSlug }}'">
+                <div id="{{ tabSlug }}" class="tab-pane show">
+                    {% component componentAlias %}
+                </div>
+            </div>
+        {% endfor %}
+    {% endfor %}
+</div>
+
+<script defer>
+    document.addEventListener('alpine:init', () => {
+        Alpine.store('tabs', {
+            init() {
+                var currentTab = '{{ defaultTab }}';
+
+                //Add #tab-name in URL support
+                var url = document.location.toString();
+                if (url.match('#')) {
+                    currentTab = url.split('#')[1];
+                }
+
+                this.current = currentTab
+            },
+
+            current: 'general-settings'
+        })
+    })
+</script>

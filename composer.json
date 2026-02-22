@@ -1,0 +1,24 @@
+{
+    "name": "initbiz/cumulusplus-plugin",
+    "type": "october-plugin",
+    "description": "Fine Tune your Cumulus application to perfectly meet your needs",
+    "homepage": "https://init.biz",
+    "keywords": [
+        "october",
+        "octobercms",
+        "cumulus",
+        "saas"
+    ],
+    "license": "proprietary",
+    "require": {
+        "php": "^8.0",
+        "composer/installers": "~1.0",
+        "initbiz/cumuluscore-plugin": "^3.5",
+        "initbiz/file-vault": "^2.0"
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true
+        }
+    }
+}

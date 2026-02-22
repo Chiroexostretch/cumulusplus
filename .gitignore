@@ -1,0 +1,14 @@
+!assets/node_modules
+assets/node_modules/*
+!assets/node_modules/gridstack
+assets/node_modules/gridstack/*
+!assets/node_modules/gridstack/dist
+assets/node_modules/gridstack/dist/*
+!assets/node_modules/gridstack/dist/gridstack-h5.js
+!assets/node_modules/gridstack/dist/gridstack.css
+!assets/node_modules/masonry-layout
+assets/node_modules/masonry-layout/*
+!assets/node_modules/masonry-layout/dist
+assets/node_modules/masonry-layout/dist/*
+!assets/node_modules/masonry-layout/dist/masonry.pkgd.min.js
+.phpunit.result.cache
